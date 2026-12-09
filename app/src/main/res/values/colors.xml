@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="soft_off_white">#F8F9FA</color>
+    <color name="pure_white">#FFFFFF</color>
+    <color name="deep_slate">#1E293B</color>
+    <color name="muted_slate">#64748B</color>
+    <color name="calm_blue">#3B82F6</color>
+    <color name="soft_mist">#E2E8F0</color>
+</resources>

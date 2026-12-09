@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PomodoroFocus" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/soft_off_white</item>
+    </style>
+</resources>

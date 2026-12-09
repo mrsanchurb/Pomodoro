@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft Mist outer track -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28"
+        android:strokeWidth="5"
+        android:strokeColor="#E2E8F0" />
+    <!-- Calm Blue 75% progress arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,28 A26,26 0 1,1 28,54"
+        android:strokeWidth="5"
+        android:strokeColor="#3B82F6"
+        android:strokeLineCap="round" />
+    <!-- Minimal clock hands in Deep Slate -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,41 L54,54 L63,54"
+        android:strokeWidth="4"
+        android:strokeColor="#1E293B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

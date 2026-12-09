@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pomodoro Focus</string>
+
+    <!-- Phase Indicators -->
+    <string name="phase_header_work">Work Session</string>
+    <string name="phase_header_break">Short Break</string>
+    <string name="phase_label_focus">FOCUS</string>
+    <string name="phase_label_break">BREAK</string>
+
+    <!-- Timer Controls -->
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_reset">Reset</string>
+
+    <!-- Accessibility -->
+    <string name="timer_accessibility_description">%1$s, %2$s remaining</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Pomodoro Timer Alerts</string>
+    <string name="notification_channel_description">Notifications when a work session or break finishes</string>
+    <string name="notification_work_complete_title">Work session complete</string>
+    <string name="notification_work_complete_body">Great focus! Your 5-minute break has started.</string>
+    <string name="notification_break_complete_title">Break complete</string>
+    <string name="notification_break_complete_body">Your 25-minute work session is underway.</string>
+</resources>
