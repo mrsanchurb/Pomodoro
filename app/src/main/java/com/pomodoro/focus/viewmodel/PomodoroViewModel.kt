@@ -2,119 +2,49 @@ package com.pomodoro.focus.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewModelScope
+import com.pomodoro.focus.engine.PomodoroTimerEngine
 import com.pomodoro.focus.model.PomodoroUiState
-import com.pomodoro.focus.model.TimerPhase
-import com.pomodoro.focus.model.TimerStatus
-import com.pomodoro.focus.notification.TimerNotifier
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.pomodoro.focus.model.TimerSettings
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 
 class PomodoroViewModel(
-    private val timerNotifier: TimerNotifier,
-    private val tickIntervalMs: Long = DEFAULT_TICK_INTERVAL_MS
+    private val timerEngine: PomodoroTimerEngine
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(PomodoroUiState())
-    val uiState: StateFlow<PomodoroUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<PomodoroUiState> = timerEngine.uiState
 
-    private var countdownJob: Job? = null
+    fun onPrimaryAction() = timerEngine.onPrimaryAction()
 
-    fun onPrimaryAction() {
-        when (_uiState.value.status) {
-            TimerStatus.Running -> pause()
-            TimerStatus.Idle, TimerStatus.Paused -> startOrResume()
-        }
-    }
+    fun startOrResume() = timerEngine.startOrResume()
 
-    fun startOrResume() {
-        if (_uiState.value.status == TimerStatus.Running && countdownJob?.isActive == true) {
-            return
-        }
+    fun pause() = timerEngine.pause()
 
-        _uiState.update { it.copy(status = TimerStatus.Running) }
+    fun reset() = timerEngine.reset()
 
-        countdownJob?.cancel()
-        countdownJob = viewModelScope.launch {
-            while (isActive) {
-                delay(tickIntervalMs)
+    fun skip() = timerEngine.skip()
 
-                val current = _uiState.value
-                if (current.status != TimerStatus.Running) break
+    fun updateWorkDuration(minutes: Int) = timerEngine.updateWorkDuration(minutes)
 
-                val nextRemaining = current.remainingSeconds - 1
-                if (nextRemaining > 0) {
-                    _uiState.value = current.copy(remainingSeconds = nextRemaining)
-                } else {
-                    val completedPhase = current.phase
-                    val nextPhase = completedPhase.next()
-                    timerNotifier.showSessionCompleteNotification(completedPhase)
-                    _uiState.value = PomodoroUiState(
-                        phase = nextPhase,
-                        remainingSeconds = nextPhase.durationSeconds,
-                        status = TimerStatus.Running
-                    )
-                }
-            }
-        }
-    }
+    fun updateShortBreakDuration(minutes: Int) = timerEngine.updateShortBreakDuration(minutes)
 
-    fun pause() {
-        countdownJob?.cancel()
-        countdownJob = null
-        _uiState.update { state ->
-            if (state.status == TimerStatus.Running) {
-                state.copy(status = TimerStatus.Paused)
-            } else {
-                state
-            }
-        }
-    }
+    fun updateLongBreakDuration(minutes: Int) = timerEngine.updateLongBreakDuration(minutes)
 
-    fun reset() {
-        countdownJob?.cancel()
-        countdownJob = null
-        _uiState.update { state ->
-            val targetPhase = if (
-                state.phase == TimerPhase.Break &&
-                state.status == TimerStatus.Idle &&
-                state.remainingSeconds == TimerPhase.Break.durationSeconds
-            ) {
-                TimerPhase.Work
-            } else {
-                state.phase
-            }
+    fun updateAutoStartNextSession(enabled: Boolean) =
+        timerEngine.updateAutoStartNextSession(enabled)
 
-            PomodoroUiState(
-                phase = targetPhase,
-                remainingSeconds = targetPhase.durationSeconds,
-                status = TimerStatus.Idle
-            )
-        }
-    }
+    fun updateSettings(settings: TimerSettings) = timerEngine.updateSettings(settings)
 
-    override fun onCleared() {
-        countdownJob?.cancel()
-        super.onCleared()
-    }
+    fun restoreDefaultSettings() = timerEngine.restoreDefaultSettings()
 
     companion object {
-        private const val DEFAULT_TICK_INTERVAL_MS = 1_000L
-
-        fun factory(timerNotifier: TimerNotifier): ViewModelProvider.Factory =
+        fun factory(timerEngine: PomodoroTimerEngine): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     require(modelClass.isAssignableFrom(PomodoroViewModel::class.java)) {
                         "Unknown ViewModel class: ${modelClass.name}"
                     }
-                    return PomodoroViewModel(timerNotifier = timerNotifier) as T
+                    return PomodoroViewModel(timerEngine = timerEngine) as T
                 }
             }
     }

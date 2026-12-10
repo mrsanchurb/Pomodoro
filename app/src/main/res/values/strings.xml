@@ -4,15 +4,40 @@
 
     <!-- Phase Indicators -->
     <string name="phase_header_work">Work Session</string>
-    <string name="phase_header_break">Short Break</string>
+    <string name="phase_header_short_break">Short Break</string>
+    <string name="phase_header_long_break">Long Break</string>
     <string name="phase_label_focus">FOCUS</string>
-    <string name="phase_label_break">BREAK</string>
+    <string name="phase_label_short_break">SHORT BREAK</string>
+    <string name="phase_label_long_break">LONG BREAK</string>
+
+    <!-- Cycle Progress -->
+    <string name="session_progress_work">Session %1$d of %2$d</string>
+    <string name="session_progress_short_break">%1$d of %2$d sessions complete</string>
+    <string name="session_progress_long_break">%1$d of %2$d complete · Long break</string>
 
     <!-- Timer Controls -->
     <string name="action_start">Start</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Resume</string>
     <string name="action_reset">Reset</string>
+    <string name="action_skip">Skip</string>
+
+    <!-- Settings UI -->
+    <string name="settings_open_description">Timer settings</string>
+    <string name="settings_title">Timer Settings</string>
+    <string name="settings_work_duration">Work Session</string>
+    <string name="settings_short_break_duration">Short Break</string>
+    <string name="settings_long_break_duration">Long Break</string>
+    <string name="settings_long_break_hint">Starts automatically after every 4 completed work sessions</string>
+    <string name="settings_minutes_value">%1$d min</string>
+    <string name="settings_decrease_description">Decrease %1$s</string>
+    <string name="settings_increase_description">Increase %1$s</string>
+    <string name="settings_auto_start_title">Auto-start next session</string>
+    <string name="settings_auto_start_on_subtitle">Starts the next break or work session automatically</string>
+    <string name="settings_auto_start_off_subtitle">Waits for a manual tap before starting the next session</string>
+    <string name="settings_active_timer_note">Duration changes apply to upcoming sessions.</string>
+    <string name="settings_restore_defaults">Restore defaults</string>
+    <string name="settings_done">Done</string>
 
     <!-- Accessibility -->
     <string name="timer_accessibility_description">%1$s, %2$s remaining</string>
@@ -20,8 +45,24 @@
     <!-- Notifications -->
     <string name="notification_channel_name">Pomodoro Timer Alerts</string>
     <string name="notification_channel_description">Notifications when a work session or break finishes</string>
+    <string name="notification_ongoing_channel_name">Active Timer Countdown</string>
+    <string name="notification_ongoing_channel_description">Persistent countdown timer with pause, resume, and skip controls</string>
+
     <string name="notification_work_complete_title">Work session complete</string>
-    <string name="notification_work_complete_body">Great focus! Your 5-minute break has started.</string>
-    <string name="notification_break_complete_title">Break complete</string>
-    <string name="notification_break_complete_body">Your 25-minute work session is underway.</string>
+    <string name="notification_cycle_complete_title">4 work sessions complete</string>
+    <string name="notification_short_break_complete_title">Short break complete</string>
+    <string name="notification_long_break_complete_title">Long break complete</string>
+
+    <string name="notification_phase_work_lower">work session</string>
+    <string name="notification_phase_short_break_lower">short break</string>
+    <string name="notification_phase_long_break_lower">long break</string>
+
+    <string name="notification_session_auto_started_body">Your %1$d-minute %2$s has started.</string>
+    <string name="notification_session_ready_body">Tap to start your %1$d-minute %2$s.</string>
+
+    <string name="notification_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notification_ongoing_work_subtitle">Session %1$d of %2$d · Focus</string>
+    <string name="notification_ongoing_short_break_subtitle">Short break · %1$d of %2$d sessions done</string>
+    <string name="notification_ongoing_long_break_subtitle">Long break · Recharge before next cycle</string>
+    <string name="notification_ongoing_paused_subtitle">Paused · Session %1$d of %2$d</string>
 </resources>

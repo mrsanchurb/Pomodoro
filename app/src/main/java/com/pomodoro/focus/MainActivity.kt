@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: PomodoroViewModel by viewModels {
         val app = application as PomodoroApplication
-        PomodoroViewModel.factory(app.timerNotifier)
+        PomodoroViewModel.factory(app.timerEngine)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
