@@ -17,7 +17,10 @@ import com.pomodoro.focus.model.TimerPhase
 
 interface TimerNotifier {
     fun createNotificationChannel()
-    fun showSessionCompleteNotification(completedPhase: TimerPhase)
+    fun showSessionCompleteNotification(
+        completedPhase: TimerPhase,
+        activeTaskTitle: String? = null
+    )
 }
 
 class AndroidTimerNotifier(context: Context) : TimerNotifier {
@@ -41,7 +44,10 @@ class AndroidTimerNotifier(context: Context) : TimerNotifier {
         notificationManager.createNotificationChannel(channel)
     }
 
-    override fun showSessionCompleteNotification(completedPhase: TimerPhase) {
+    override fun showSessionCompleteNotification(
+        completedPhase: TimerPhase,
+        activeTaskTitle: String?
+    ) {
         if (
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(
@@ -52,15 +58,18 @@ class AndroidTimerNotifier(context: Context) : TimerNotifier {
             return
         }
 
-        val (titleRes, bodyRes) = when (completedPhase) {
-            TimerPhase.Work -> Pair(
-                R.string.notification_work_complete_title,
-                R.string.notification_work_complete_body
-            )
-            TimerPhase.Break -> Pair(
-                R.string.notification_break_complete_title,
-                R.string.notification_break_complete_body
-            )
+        val title = when (completedPhase) {
+            TimerPhase.Work -> appContext.getString(R.string.notification_work_complete_title)
+            TimerPhase.Break -> appContext.getString(R.string.notification_break_complete_title)
+        }
+
+        val body = when (completedPhase) {
+            TimerPhase.Work -> if (!activeTaskTitle.isNullOrBlank()) {
+                appContext.getString(R.string.notification_work_complete_task_body, activeTaskTitle)
+            } else {
+                appContext.getString(R.string.notification_work_complete_body)
+            }
+            TimerPhase.Break -> appContext.getString(R.string.notification_break_complete_body)
         }
 
         val launchIntent = Intent(appContext, MainActivity::class.java).apply {
@@ -76,8 +85,8 @@ class AndroidTimerNotifier(context: Context) : TimerNotifier {
 
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_timer)
-            .setContentTitle(appContext.getString(titleRes))
-            .setContentText(appContext.getString(bodyRes))
+            .setContentTitle(title)
+            .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setDefaults(NotificationCompat.DEFAULT_ALL)

@@ -14,6 +14,46 @@
     <string name="action_resume">Resume</string>
     <string name="action_reset">Reset</string>
 
+    <!-- Task & Session Tracking -->
+    <string name="tasks_open_description">Tasks and categories</string>
+    <string name="tasks_sheet_title">Tasks &amp; Focus Time</string>
+    <string name="tasks_tab_tasks">Tasks</string>
+    <string name="tasks_tab_time_by_tag">Time by Tag</string>
+    <string name="tasks_active_empty_title">Set a focus task</string>
+    <string name="tasks_active_empty_subtitle">Add a goal, estimate sessions, and tag</string>
+    <string name="tasks_clear_active_description">Clear active task</string>
+    <string name="tasks_input_placeholder">What are you focusing on?</string>
+    <string name="tasks_category_label">Category</string>
+    <string name="tasks_estimate_label">Pomodoro estimate</string>
+    <string name="tasks_estimate_summary">%1$d × 25m (%2$s)</string>
+    <string name="tasks_decrease_estimate_description">Decrease Pomodoro estimate</string>
+    <string name="tasks_increase_estimate_description">Increase Pomodoro estimate</string>
+    <string name="tasks_add_button">Add &amp; Focus</string>
+    <string name="tasks_filter_all">All</string>
+    <string name="tasks_progress_fraction">%1$d / %2$d</string>
+    <string name="tasks_goal_reached">Goal reached</string>
+    <string name="tasks_empty_list">No tasks yet. Type a goal above to track your 25-minute sessions.</string>
+    <string name="tasks_empty_filter">No tasks under this category yet.</string>
+    <string name="tasks_toggle_done_description">Toggle task completion</string>
+    <string name="tasks_delete_description">Delete task</string>
+    <string name="tasks_done_button">Done</string>
+
+    <!-- Categories -->
+    <string name="category_work">Work</string>
+    <string name="category_study">Study</string>
+    <string name="category_reading">Reading</string>
+    <string name="category_personal">Personal</string>
+    <string name="category_creative">Creative</string>
+
+    <!-- Time by Tag Summary -->
+    <string name="summary_total_focus_title">Total Focus Time</string>
+    <string name="summary_sessions_count">%1$d sessions</string>
+    <string name="summary_single_session">1 session</string>
+    <string name="summary_breakdown_title">Where your time goes</string>
+    <string name="summary_recent_sessions_title">Recent sessions</string>
+    <string name="summary_untitled_session">Focus session</string>
+    <string name="summary_empty">Complete a 25-minute work session to see your time breakdown by category.</string>
+
     <!-- Accessibility -->
     <string name="timer_accessibility_description">%1$s, %2$s remaining</string>
 
@@ -22,6 +62,7 @@
     <string name="notification_channel_description">Notifications when a work session or break finishes</string>
     <string name="notification_work_complete_title">Work session complete</string>
     <string name="notification_work_complete_body">Great focus! Your 5-minute break has started.</string>
+    <string name="notification_work_complete_task_body">Finished a session on \"%1$s\". Your 5-minute break has started.</string>
     <string name="notification_break_complete_title">Break complete</string>
     <string name="notification_break_complete_body">Your 25-minute work session is underway.</string>
 </resources>

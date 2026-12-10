@@ -23,8 +23,12 @@ enum class TimerStatus {
 data class PomodoroUiState(
     val phase: TimerPhase = TimerPhase.Work,
     val remainingSeconds: Int = TimerPhase.Work.durationSeconds,
-    val status: TimerStatus = TimerStatus.Idle
+    val status: TimerStatus = TimerStatus.Idle,
+    val taskTracking: TaskTrackingSnapshot = TaskTrackingSnapshot()
 ) {
+    val activeTask: PomodoroTask?
+        get() = taskTracking.activeTask
+
     val progress: Float
         get() = (remainingSeconds.toFloat() / phase.durationSeconds.toFloat()).coerceIn(0f, 1f)
 
